@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaha Store — Drop Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D10;--sf:#12161C;--bd:rgba(255,255,255,.08);--au:#D4AF37;--tx:#F3F4F6;--mut:#9CA3AF;--err:#E57373;
+--hf:'Space Grotesk',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--bf:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--bf);-webkit-font-smoothing:antialiased}
+.w{max-width:980px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--bd);padding:16px 0}
+header .w{display:flex;justify-content:space-between;align-items:center}
+.logo{font:600 .95rem var(--hf);letter-spacing:.14em}
+.logo i{color:var(--au);font-style:normal}
+.badge{font-size:.72rem;letter-spacing:.1em;color:var(--au);border:1px solid var(--au);padding:3px 10px;border-radius:999px}
+section{padding:56px 0;border-bottom:1px solid var(--bd)}
+section:last-of-type{border:0}
+h2{font:600 1.5rem var(--hf);margin-bottom:6px}
+.sub{color:var(--mut);font-size:.9rem;margin-bottom:28px}
+.hero{padding:72px 0 64px;text-align:center}
+.eyebrow{font:500 .8rem var(--hf);letter-spacing:.28em;color:var(--mut)}
+.price{font:700 clamp(2.4rem,9vw,4.2rem) var(--hf);color:var(--au);margin:14px 0 4px;line-height:1.1}
+.big{font:700 clamp(1.6rem,5vw,2.4rem) var(--hf);margin:20px 0 8px}
+.note{color:var(--mut);font-size:.88rem;max-width:520px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px;transition:border-color .2s,opacity .2s}
+.card b{font:600 1rem var(--hf);display:block;margin-bottom:10px}
+.tag{font-size:.7rem;font-weight:600;letter-spacing:.1em;padding:3px 10px;border-radius:999px;border:1px solid var(--bd);color:var(--mut);display:inline-block}
+.tag.on{color:var(--au);border-color:var(--au)}
+.pct{margin-top:22px;color:var(--mut);font-size:.9rem}
+.pct strong{font:600 1.3rem var(--hf);color:var(--au)}
+.bar{height:3px;background:var(--bd);border-radius:2px;margin-top:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--au);transition:width .4s}
+label{display:block;font-size:.78rem;color:var(--mut);margin:0 0 6px;letter-spacing:.04em}
+input{font:inherit;width:100%;padding:13px 14px;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:10px;outline:0}
+input:focus{border-color:var(--au)}
+.f{display:grid;gap:14px}
+@media(min-width:700px){.f{grid-template-columns:1fr 1fr auto;align-items:end}}
+button{font:600 .9rem var(--bf);padding:13px 22px;border-radius:10px;border:1px solid var(--au);background:var(--au);color:#17130a;cursor:pointer}
+button.ghost{background:transparent;color:var(--au)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.msg{min-height:1.4em;font-size:.85rem;margin-top:12px;color:var(--au)}
+.msg.err{color:var(--err)}
+.tw{overflow-x:auto;margin-top:28px;border:1px solid var(--bd);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.85rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--bd);vertical-align:top}
+tr:last-child td{border:0}
+th{font:500 .72rem var(--hf);letter-spacing:.1em;color:var(--mut);text-transform:uppercase;background:var(--sf)}
+td:first-child{font:600 .9rem var(--hf);white-space:nowrap}
+tbody tr{transition:background .2s}
+tbody tr.act{background:rgba(212,175,55,.09);box-shadow:inset 3px 0 0 var(--au)}
+tbody tr.act td:first-child{color:var(--au)}
+.info{color:var(--mut);font-size:.85rem;margin-top:16px}
+.info .n{color:var(--au)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pk{text-align:center;cursor:pointer;font:inherit;color:inherit;width:100%}
+.pk b{font-size:1.4rem;margin-bottom:8px}
+.pk.sold{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.pk.sel{border-color:var(--au);background:rgba(212,175,55,.08)}
+.stat{margin-top:12px;padding:14px 16px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;font-size:.88rem;display:flex;gap:12px;align-items:center}
+.stat[hidden]{display:none}
+.stat.done{border-color:var(--au)}
+.stat svg{flex:none;width:34px;height:34px}
+footer{padding:32px 0;color:var(--mut);font-size:.78rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header><div class="w"><div class="logo">ZAHA <i>STORE</i></div><span class="badge">DROP HUB</span></div></header>
+
+<main class="w">
+
+<section class="hero">
+  <div class="eyebrow">ZAHA STORE • RUNDA #1</div>
+  <div class="price">37 RON / pachet</div>
+  <div class="big" id="cnt">– / 5 disponibile</div>
+  <p class="note">Transportul se plătește separat. Codurile aparțin strict Rundei #1. Minim 1 card numerotat în toploader garantat.</p>
+</section>
+
+<section>
+  <h2>Pool Tracker</h2>
+  <p class="sub">Starea ancorelor din Runda #1.</p>
+  <div class="grid" id="pool"></div>
+  <div class="pct" id="pct"></div>
+</section>
+
+<section>
+  <h2>Echipa de 3</h2>
+  <p class="sub">Înregistrează codurile din pachete și urmărește pragul atins.</p>
+  <div class="f">
+    <div><label for="nick">Nickname (TikTok)</label><input id="nick" placeholder="@nickname" autocomplete="off"></div>
+    <div><label for="code">Cod din pachet</label><input id="code" placeholder="ZH1-XXXX" autocomplete="off" autocapitalize="characters"></div>
+    <button id="reg">Înregistrează cod</button>
+  </div>
+  <div class="msg" id="cmsg" role="status"></div>
+  <div class="stat" id="stat" role="status" hidden></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Prag</th><th>Ce primești</th><th>Condiție</th><th>Limită / Notă</th></tr></thead>
+      <tbody id="mx">
+        <tr data-t="1"><td>1/3 — Înscriere</td><td>Intrare în Runda #1 (fără premiu)</td><td>1 cod valid confirmat</td><td>Doar înscriere, nu deblochează revendicare</td></tr>
+        <tr data-t="2"><td>2/3 — Bonus de rundă</td><td>Bonus mic pe runda curentă</td><td>2 coduri valide în Runda #1</td><td>Aplicabil doar în drop-ul activ</td></tr>
+        <tr data-t="3"><td>3/3 — Revendicare</td><td>Acces la Cufărul Bonus / revendicare</td><td>3 coduri valide în Runda #1</td><td>MAX 1 revendicare / rundă / client</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="info" id="info"></p>
+  <div class="row"><button class="ghost" id="copyT">Copiază rezumat pentru TikTok</button></div>
+  <div class="msg" id="tmsg" role="status"></div>
+</section>
+
+<section>
+  <h2>Rezervare rapidă</h2>
+  <p class="sub">Alege un pachet disponibil.</p>
+  <div class="grid" id="pk" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"></div>
+  <div class="row"><button id="rez">Copiază mesaj rezervare</button></div>
+  <div class="msg" id="rmsg" role="status"></div>
+</section>
+
+</main>
+<footer>Zaha Store • Runda #1</footer>
+
+<script>
+/* ===== CONFIG — editează aici ===== */
+var CONFIG={
+  packages:[
+    {id:1,status:"disponibil"},
+    {id:2,status:"disponibil"},
+    {id:3,status:"disponibil"},
+    {id:4,status:"disponibil"},
+    {id:5,status:"disponibil"}
+  ],
+  anchors:[
+    {name:"Numerotată #1",status:"NEEXTRAS"},
+    {name:"Numerotată #2",status:"NEEXTRAS"},
+    {name:"Numerotată #3",status:"NEEXTRAS"},
+    {name:"Numerotată #4",status:"NEEXTRAS"},
+    {name:"Numerotată #5",status:"NEEXTRAS"},
+    {name:"Pau Cubarsí",status:"NEEXTRAS"}
+  ],
+  // Codurile NU mai sunt în pagină: se validează pe server.
+  // apiUrl: endpoint POST. Primește {nick, code} și răspunde JSON:
+  //   {ok:true, count:<coduri valide ale nickname-ului>, threshold:3}
+  //   {ok:false, error:"mesaj"}
+  // Gol ("") = mod test local, fără server (vezi verify()).
+  // Corpul e JSON trimis ca text/plain (Apps Script nu acceptă preflight CORS): în script citești JSON.parse(e.postData.contents).
+  apiUrl:"https://script.google.com/macros/s/AKfycbzWoRRXKu8Px6KlPW8uind4yU001r1QFX6P2LhPA85szrxkaMQ4m4mNYCa_C6g27KaR/exec"
+};
+/* ================================== */
+(function(){
+var KEY='zaha_drophub_r1',S,sel=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.entries))S={nick:'',entries:[]};
+if(!S.counts)S.counts={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say(id,t,err){var e=$(id);e.textContent=t;e.className='msg'+(err?' err':'')}
+function cnt(){var v=S.counts[$('nick').value.trim().toLowerCase()];return v!=null?v:mine().length}
+function mine(){var n=$('nick').value.trim().toLowerCase();return n?S.entries.filter(function(e){return e.nick.toLowerCase()===n}):[]}
+function avail(){return CONFIG.packages.filter(function(p){return p.status==='disponibil'})}
+
+function render(){
+  $('cnt').textContent=avail().length+' / '+CONFIG.packages.length+' disponibile';
+  $('pool').innerHTML=CONFIG.anchors.map(function(a){
+    return '<div class="card"><b>'+esc(a.name)+'</b><span class="tag'+(a.status==='NEEXTRAS'?' on':'')+'">'+esc(a.status)+'</span></div>'}).join('');
+  var tot=CONFIG.anchors.length,left=CONFIG.anchors.filter(function(a){return a.status==='NEEXTRAS'}).length,p=Math.round(left/tot*100);
+  $('pct').innerHTML='Sloturi NEEXTRAS rămase: <strong>'+p+'%</strong> ('+left+' din '+tot+')<div class="bar"><span style="width:'+p+'%"></span></div>';
+  var c=cnt(),th=Math.min(S.threshold||3,3),t=Math.min(c,th);
+  Array.prototype.forEach.call($('mx').rows,function(r){r.className=(+r.dataset.t===t)?'act':''});
+  $('info').innerHTML=c?(c>th?'<span class="n">Ai '+c+' coduri valide.</span> Rămâne activ pragul 3/3: revendicarea nu se dublează (max 1 / rundă / client).':'Coduri valide confirmate: <span class="n">'+c+'</span>')+'<br>Revendicarea finală este verificată de Zaha Store înainte de confirmare.':'';
+  $('pk').innerHTML=CONFIG.packages.map(function(k,i){
+    var a=k.status==='disponibil';
+    return '<button class="card pk'+(a?'':' sold')+(sel===i?' sel':'')+'" data-i="'+i+'"'+(a?'':' disabled')+'><b>#'+k.id+'</b><span class="tag'+(a?' on':'')+'">'+(a?'DISPONIBIL':'VÂNDUT')+'</span></button>'}).join('');
+}
+
+$('nick').value=S.nick||'';
+$('nick').addEventListener('input',function(){S.nick=this.value.trim();save();$('stat').hidden=true;render()});
+
+// MOD TEST local: doar amprentele SHA-256 ale celor 5 coduri de test (codurile nu apar în clar).
+// Cu server (apiUrl setat) aceste amprente nu se folosesc. Înlocuiește codurile de test înainte de lansare.
+var TEST_HASHES=["6d89077f60b881ca48243880aa020959c74b64bfcd30b7769ab17f20060c4bc5", "3388853e2bc6c239f90a65a20452138d3c8e1bcff3702e9033775b2618c8c01a", "7f2d02c5ec8433454cb23c82b8176e7aa605702d193226cf537c8da8f0a41248", "3ff9925177e6cef6fb46f9db72087a243004cbcdc1cfa89393a9bee146a98d48", "62a42b039cccc414fe3cf3c47291601346f3d35db7f275592ee2fc3d89d49a7c"];
+function sha256(a){
+  function rr(v,n){return(v>>>n)|(v<<(32-n))}
+  var mp=Math.pow,mw=mp(2,32),i,j,r='',w=[],bl=a.length*8,h=[],k=[],pc=0,ic={};
+  for(var c=2;pc<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;h[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
+  a+='\x80';while(a.length%64-56)a+='\x00';
+  for(i=0;i<a.length;i++){j=a.charCodeAt(i);w[i>>2]|=j<<((3-i)%4)*8}
+  w[w.length]=(bl/mw)|0;w[w.length]=bl;
+  for(j=0;j<w.length;){
+    var x=w.slice(j,j+=16),o=h;h=h.slice(0,8);
+    for(i=0;i<64;i++){
+      var x15=x[i-15],x2=x[i-2],A=h[0],E=h[4];
+      var t1=h[7]+(rr(E,6)^rr(E,11)^rr(E,25))+((E&h[5])^((~E)&h[6]))+k[i]+(x[i]=(i<16)?x[i]:(x[i-16]+(rr(x15,7)^rr(x15,18)^(x15>>>3))+x[i-7]+(rr(x2,17)^rr(x2,19)^(x2>>>10)))|0);
+      var t2=(rr(A,2)^rr(A,13)^rr(A,22))+((A&h[1])^(A&h[2])^(h[1]&h[2]));
+      h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0;
+    }
+    for(i=0;i<8;i++)h[i]=(h[i]+o[i])|0;
+  }
+  for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;r+=((b<16)?0:'')+b.toString(16)}
+  return r;
+}
+function verify(nick,code){
+  if(!CONFIG.apiUrl){ // MOD TEST local: doar format, fără server (nu verifică codurile reale)
+    return new Promise(function(res){setTimeout(function(){
+      if(TEST_HASHES.indexOf(sha256('zaha-r1:'+code))<0)return res({ok:false,error:'Cod invalid.'});
+      var c=S.entries.filter(function(e){return e.nick.toLowerCase()===nick.toLowerCase()}).length+1;
+      res({ok:true,count:c,threshold:3});
+    },300)});
+  }
+  var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},10000);
+  return fetch(CONFIG.apiUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({nick:nick,code:code}),signal:ctl.signal})
+    .then(function(r){clearTimeout(t);return r.json().catch(function(){return{ok:false,error:'Răspuns invalid de la server.'}})});
+}
+
+var busy=false;
+$('reg').onclick=function(){
+  if(busy)return;
+  var n=$('nick').value.trim(),cd=$('code').value.trim().toUpperCase(),tm=CONFIG.apiUrl?'':' [MOD TEST local — serverul nu e conectat]';
+  if(!n)return say('cmsg','Introdu nickname-ul tău de TikTok.',1);
+  if(!cd)return say('cmsg','Introdu codul din pachet.',1);
+  if(S.entries.some(function(e){return e.code===cd}))return say('cmsg','Acest cod a fost deja folosit.',1);
+  busy=true;$('reg').disabled=true;say('cmsg','Se verifică…');
+  verify(n,cd).then(function(r){
+    if(!r||r.ok!==true){say('cmsg',((r&&r.error)||'Cod invalid.')+tm,1);return}
+    S.entries.push({nick:n,code:cd});
+    var c=+r.count;if(!(c>=0))c=mine().length;
+    S.counts[n.toLowerCase()]=c;S.threshold=Math.min(+r.threshold||3,3);S.nick=n;save();
+    $('code').value='';say('cmsg','Cod confirmat: '+cd+tm);render();setStat(c);
+  }).catch(function(){say('cmsg','Nu am putut contacta serverul. Încearcă din nou.',1)})
+  .then(function(){busy=false;$('reg').disabled=false});
+};
+
+var CHEST='<svg viewBox="0 0 32 32" fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h24v11H4z"/><path d="M4 15l2-8 20-2-2 10"/><path d="M14 15v4h4v-4"/></svg>';
+function setStat(c){
+  var b=$('stat'),t;
+  b.textContent='';b.className='stat';
+  if(c===1)t='Cod înregistrat. Mai adaugă 1 cod pentru pragul 2/3.';
+  else if(c===2)t='Prag 2/3 atins. Mai adaugă 1 cod pentru Cufărul Bonus (3/3).';
+  else if(c>=3){
+    t='Felicitări! Ai deschis cufărul. La următoarea comandă eligibilă primești cadou cardul Bergvall Refractor RC (verificare manuală, max. 1 / rundă / client).';
+    b.className='stat done';b.innerHTML=CHEST;
+  }else{b.hidden=true;return}
+  var sp=document.createElement('span');sp.textContent=t;b.appendChild(sp);
+  b.hidden=false;
+}
+
+function copy(text,id){
+  function ok(){say(id,'Copiat în clipboard.')}
+  function fb(){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){say(id,'Nu am putut copia.',1)}a.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,fb);else fb();
+}
+
+$('copyT').onclick=function(){
+  var m=mine(),n=$('nick').value.trim(),c=cnt(),th=Math.min(S.threshold||3,3);
+  if(!c)return say('tmsg','Înregistrează mai întâi cel puțin un cod valid.',1);
+  var pr=c>=th?'3/3 — Revendicare':c+'/3';
+  copy('Zaha Store • Runda #1\nNickname TikTok: '+n+'\nCoduri valide: '+m.map(function(e){return e.code}).join(', ')+' ('+c+')\nPrag: '+pr+(c>th?'\nNotă: revendicarea nu se dublează (max 1 / rundă / client)':''),'tmsg');
+};
+
+$('pk').onclick=function(e){
+  var b=e.target.closest('button');if(!b||b.disabled)return;
+  var i=+b.dataset.i;sel=(sel===i?null:i);render();
+};
+$('rez').onclick=function(){
+  if(sel===null||CONFIG.packages[sel].status!=='disponibil')return say('rmsg','Alege un pachet disponibil.',1);
+  var n=$('nick').value.trim();
+  copy('Salut! Vreau să rezerv Mystery Pack #'+CONFIG.packages[sel].id+' din Runda #1 (37 RON / pachet, transport separat).'+(n?' Nickname TikTok: '+n:''),'rmsg');
+};
+
+render();
+})();
+</script>
+</body>
+</html>
